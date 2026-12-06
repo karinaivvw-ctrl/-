@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Техника Первой мировой: лента времени 1914–1918</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+:root{--bg:#dfe4e1;--panel:#eef1ef;--ink:#1b2430;--mute:#52606b;--line:#9aa6ad;--acc:#2f5d7c;--accink:#fff;
+--c-land:#7a4b2a;--c-chem:#6f7a14;--c-air:#2f5d7c;--c-comm:#6a3f8a;--c-med:#a3283b;--c-rus:#1f6b50;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "PT Serif",Georgia,serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 40px}
+h1{font:700 clamp(28px,6vw,44px)/1.1 "PT Sans Narrow","Arial Narrow",sans-serif;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:400 15px "PT Sans Narrow","Arial Narrow",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.scroller{overflow-x:auto;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.track{position:relative;height:210px;width:2300px;margin:0 70px}
+.axis{position:absolute;left:0;right:0;top:105px;height:2px;background:var(--line)}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.5}
+.tick span{position:absolute;top:6px;left:6px;font:700 15px "PT Sans Narrow",sans-serif;color:var(--mute)}
+.mk{position:absolute;width:34px;height:34px;margin-left:-17px;border:0;padding:3px;background:transparent;color:var(--cc);cursor:pointer;transition:transform .15s,opacity .15s}
+.mk svg{width:100%;height:100%;fill:currentColor;display:block}
+.mk:hover,.mk:focus-visible{transform:scale(1.25);z-index:3}
+.mk:focus-visible,.chip:focus-visible,.nav:focus-visible,.q:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.mk[aria-pressed="true"]{transform:scale(1.35);background:var(--bg);border-radius:50%;box-shadow:0 0 0 2px var(--ink);z-index:2}
+.mk.dim{opacity:.18}
+.tip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:6px;background:var(--ink);color:var(--bg);font:400 14px/1.25 "PT Sans Narrow",sans-serif;padding:4px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.mk:hover .tip,.mk:focus-visible .tip{opacity:1}
+.q{width:100%;font:400 17px "PT Serif",Georgia,serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.res{list-style:none;margin:6px 0 14px;padding:0}.res button{width:100%;text-align:left;font:400 16px "PT Sans Narrow",sans-serif;padding:8px 12px;border:1px solid var(--line);border-top:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.res li:first-child button{border-top:1px solid var(--line);border-radius:6px 6px 0 0}
+.nores{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.lbl{position:absolute;font:400 14px/1.2 "PT Sans Narrow",sans-serif;color:var(--mute);width:120px;margin-left:-60px;text-align:center;pointer-events:none}
+.card{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--cc,var(--acc));border-radius:6px;padding:20px 22px}
+.meta{font:700 16px "PT Sans Narrow",sans-serif;color:var(--mute);margin:0 0 4px}
+.card h2{font:700 clamp(24px,5vw,32px)/1.15 "PT Sans Narrow",sans-serif;margin:0 0 10px}
+.tech{display:inline-block;font:700 15px "PT Sans Narrow",sans-serif;border:1px solid var(--cc);color:var(--ink);padding:2px 10px;border-radius:4px;margin-bottom:12px}
+.card p{margin:0 0 12px;max-width:68ch}
+.src{font-size:15px;color:var(--mute)}
+.navrow{display:flex;gap:10px;margin-top:14px}
+.nav{font:700 16px "PT Sans Narrow",sans-serif;border:1px solid var(--ink);background:none;color:var(--ink);padding:8px 16px;border-radius:4px;cursor:pointer}
+.hint{font-size:15px;color:var(--mute);margin:8px 0 0}
+.note{font-size:14px;color:var(--mute);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Техника Первой мировой: лента времени</h1>
+<p class="lead">Август 1914 — ноябрь 1918. Нажмите на значок на ленте, листайте кнопками или найдите событие в поиске по слову, месту или дате, чтобы увидеть, какая технология появилась и где её применили.</p>
+<input class="q" id="q" type="search" placeholder="Поиск: танк, Ипр, 1916, 15 сентября 1916" aria-label="Поиск события или даты" autocomplete="off"><ul class="res" id="res" aria-live="polite"></ul>
+<div class="chips" id="chips" role="group" aria-label="Фильтр по теме"></div>
+<div class="scroller" id="scroller" tabindex="0" aria-label="Лента времени, прокручивается вбок"><div class="track" id="track"><div class="axis"></div></div></div>
+<p class="hint">На телефоне ленту можно прокручивать пальцем. На компьютере работают стрелки ← → после выбора события.</p>
+<article class="card" id="card" aria-live="polite"></article>
+<div class="navrow"><button class="nav" id="prev">Назад</button><button class="nav" id="next">Вперёд</button></div>
+
+</main>
+<script>
+var CATS={land:["Оружие на суше","s-square"],chem:["Химическая война","s-tri"],air:["Небо и море","s-diamond"],comm:["Связь и разведка","s-hex"],med:["Медицина","s-circle"],rus:["Россия","s-ring"]};
+var E=[
+{t:0,d:"Август 1914",p:"Льеж и Намюр, Бельгия",c:"land",n:"Большая Берта",tech:"Сверхтяжёлая артиллерия",
+x:"Немцы привезли мортиры калибром 420 мм. Бетонные форты бельгийских крепостей, которые считались неприступными, рушились за считаные часы. Война показала, что старые укрепления бессильны против новой артиллерии.",s:"[5][6]"},
+{t:0.9,d:"Конец августа 1914",p:"Танненберг, Восточная Пруссия",c:"comm",n:"Радио открытым текстом",tech:"Радиосвязь и радиоперехват",
+x:"Русские штабы передавали приказы по радио без шифра, и немцы их перехватывали. Это одна из причин поражения 2-й армии. Так радиоразведка стала отдельной задачей армии.",s:"нужна статья"},
+{t:8.7,d:"22 апреля 1915",p:"Ипр, Бельгия",c:"chem",n:"Первая массовая газовая атака",tech:"Хлор из баллонов",
+x:"Немцы выпустили хлор по французским позициям. Это считается первым массовым применением боевого газа. После этого обе стороны начали гонку химического оружия и защиты от него.",s:"[1][8]"},
+{t:9.2,d:"7 мая 1915",p:"Атлантика, у берегов Ирландии",c:"air",n:"Потопление «Лузитании»",tech:"Подводная война",
+x:"Германская подводная лодка потопила пассажирский пароход. Позже, в 1917 году, Германия вернулась к неограниченной подводной войне, и это стало одной из причин вступления США в войну. Союзники ответили конвоями, глубинными бомбами и гидрофонами.",s:"[1][2]"},
+{t:10,d:"1915",p:"Россия",c:"chem",n:"Противогаз Зелинского",tech:"Фильтр из активированного угля",
+x:"Русский химик Николай Зелинский предложил фильтр на основе активированного угля. Его конструкция получила широкое распространение и стала основой защиты от газов.",s:"[8]"},
+{t:11.5,d:"Лето 1915",p:"Россия",c:"rus",n:"«Снарядный голод»",tech:"Мобилизация промышленности",
+x:"Армия не получала достаточно снарядов, и промышленность не успевала их выпускать. В ответ создали Особые совещания и военно-промышленные комитеты, где к работе подключили частных промышленников.",s:"[3]"},
+{t:13.5,d:"Лето — осень 1915",p:"Западный фронт",c:"air",n:"Синхронизатор Фоккера",tech:"Стрельба через винт",
+x:"Немецкие истребители получили пулемёт, который стреляет через вращающийся винт. Самолёт перестал быть только разведчиком и стал боевой машиной.",s:"[5][7]"},
+{t:22,d:"1916",p:"Россия",c:"rus",n:"Автомат Фёдорова",tech:"Автоматическая винтовка",
+x:"Русский оружейник Владимир Фёдоров создал автоматическую винтовку под облегчённый патрон. Это пример того, что в России были сильные собственные разработки.",s:"[5][6]"},
+{t:25.5,d:"15 сентября 1916",p:"Сомма, Франция",c:"land",n:"Первые танки в бою",tech:"Бронированная гусеничная машина",
+x:"Британцы впервые применили танки в битве на Сомме. Машины были медленными и ломались, но показали, как можно преодолеть окопы и колючую проволоку. Название «tank» («цистерна») отчасти было маскировкой.",s:"[4]"},
+{t:29.5,d:"Январь 1917",p:"Лондон, Великобритания",c:"comm",n:"Телеграмма Циммермана",tech:"Криптография и дешифровка",
+x:"Британская шифровальная служба прочитала германское предложение Мексике о союзе против США. Публикация телеграммы ускорила вступление США в войну.",s:"нужна статья"},
+{t:32,d:"1917",p:"Западный фронт",c:"med",n:"Консервированная кровь и склады крови",tech:"Переливание крови",
+x:"Цитрат натрия позволил хранить кровь, и союзники организовали первые склады крови на фронте. Это основа современных банков крови.",s:"нужна статья"},
+{t:35,d:"Июль 1917",p:"Ипр, Бельгия",c:"chem",n:"Иприт",tech:"Кожно-нарывное отравляющее вещество",
+x:"Немцы применили иприт, названный по месту, где он впервые был использован. Он поражал кожу и слизистые, и от него не спасал обычный противогаз.",s:"[8]"},
+{t:39.6,d:"Ноябрь 1917",p:"Камбре, Франция",c:"land",n:"Массовое применение танков",tech:"Танковая атака",
+x:"Британцы бросили в бой около 400 танков, и они прорвали сильную оборону. Это был важный шаг к тому, что танки стали основой наземных войск XX века.",s:"[4]"},
+{t:43,d:"1918",p:"Франция",c:"land",n:"«Парижская пушка»",tech:"Сверхдальняя артиллерия",
+x:"Немцы обстреливали Париж с расстояния около 120 км. Эффект был больше психологическим, чем военным, но орудие показало границы возможного для артиллерии.",s:"[5][6]"},
+{t:51.3,d:"11 ноября 1918",p:"Компьенский лес, Франция",c:"rus",n:"Конец войны",tech:"Итог: техника стала массовой",
+x:"Перемирие закончило войну, в которой воевали уже не только армии, но и заводы. Авиация, танки, радио и новые методы лечения остались и после войны.",s:"[1][2]"}
+];
+var IC={
+tank:'<rect x="2" y="14" width="20" height="6" rx="3"/><path d="M5 14l2-3.5h10l2 3.5z"/><rect x="8" y="7" width="8" height="3.5" rx="1"/><rect x="15" y="8" width="8" height="1.7" rx=".85"/>',
+gun:'<circle cx="8" cy="16.5" r="4.2"/><rect x="6" y="10" width="3" height="4"/><rect x="6" y="7.6" width="16" height="3.4" rx="1.4" transform="rotate(-22 6 9.3)"/><rect x="2" y="20" width="14" height="2" rx="1"/>',
+radio:'<circle cx="12" cy="9" r="2"/><path d="M12 11l-4 11h2l2-6 2 6h2z"/><path d="M6.5 5a8 8 0 0 0 0 8M17.5 5a8 8 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+cloud:'<path d="M7 19a4.2 4.2 0 0 1-.6-8.3A5.6 5.6 0 0 1 17.2 9.4 4.8 4.8 0 0 1 17.5 19z"/>',
+sub:'<rect x="2" y="11" width="18" height="7" rx="3.5"/><rect x="8.5" y="6.5" width="6" height="5" rx="1.2"/><rect x="11" y="3" width="1.6" height="4"/><rect x="11" y="3" width="4" height="1.6"/><path d="M20 11l2.5-1.5v9L20 17z"/>',
+mask:'<path fill-rule="evenodd" d="M12 3C8.7 3 6 5.5 6 9v3c0 3 2 5 4 6v2h4v-2c2-1 4-3 4-6V9c0-3.5-2.7-6-6-6zM9 8.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM15 8.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z"/><circle cx="12" cy="21" r="1.8"/>',
+shell:'<path d="M12 2c2.6 2.4 3.6 5 3.6 8v8H8.4v-8c0-3 1-5.6 3.6-8z"/><rect x="7" y="19" width="10" height="3" rx="1"/>',
+plane:'<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+rifle:'<rect x="7" y="10.5" width="16" height="2.4" rx="1"/><path d="M1.5 9.5h6l1 4.5-1.5 4.5h-3.5z"/><rect x="11" y="12.9" width="2.2" height="4" rx=".6"/>',
+mail:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2.5 6l9.5 7 9.5-7" fill="none" stroke="var(--panel)" stroke-width="1.8"/>',
+drop:'<path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5z"/>',
+flask:'<path d="M9 2h6v2h-1v5l5.4 9.4A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-1.7-2.6L10 9V4H9z"/>',
+flag:'<rect x="5" y="3" width="2" height="19" rx="1"/><path d="M7.5 4h12l-3 4 3 4h-12z"/>',
+car:'<path d="M3 14l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 6v3H3z"/><path d="M6.8 8.2h10.4l1.3 3.8h-13z" fill="var(--panel)"/><circle cx="7.5" cy="17.5" r="2.4" stroke="var(--panel)" stroke-width="1.2"/><circle cx="16.5" cy="17.5" r="2.4" stroke="var(--panel)" stroke-width="1.2"/>'};
+function ICON(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+"</svg>"}
+["gun","radio","cloud","sub","mask","shell","plane","rifle","tank","mail","drop","flask","tank","gun","flag"].forEach(function(k,j){E[j].i=k});
+E.push({t:1.2,d:"6–7 сентября 1914",p:"Париж и река Марна, Франция",c:"land",n:"Парижские такси на Марне",tech:"Автомобильный транспорт",x:"Чтобы быстро перебросить подкрепления к Марне, использовали сотни парижских такси. По разным оценкам, они перевезли к фронту несколько тысяч солдат. Это один из первых примеров, когда автотранспорт стал частью большой войны.",s:"[5][6]",i:"car"});
+E.push({t:4,d:"1914–1915",p:"Россия",c:"rus",n:"«Илья Муромец» Сикорского",tech:"Тяжёлый многомоторный самолёт",x:"Игорь Сикорский построил многомоторные самолёты «Русский витязь» и «Илья Муромец», из которых создали первый в мире тяжёлый бомбардировщик. Двигатели при этом приходилось закупать за границей.",s:"[1][7]",i:"plane"});
+E.push({t:9.95,d:"31 мая 1915",p:"Болимов, Польша",c:"chem",n:"Газовая атака на русском фронте",tech:"Хлор против русской армии",x:"Немцы провели первую массовую газовую атаку на русском фронте. Защитных средств почти не было: солдаты использовали мокрые шинели и тряпки. Потери исчислялись тысячами, и это ускорило поиски надёжного противогаза.",s:"[4]",i:"cloud"});
+E.sort(function(a,b){return a.t-b.t});
+var track=document.getElementById("track"),card=document.getElementById("card"),chips=document.getElementById("chips"),filt="all",cur=0,btns=[];
+var W=1900,MAX=52;
+[[0,"1914"],[5,"1915"],[17,"1916"],[29,"1917"],[41,"1918"]].forEach(function(y){var d=document.createElement("div");d.className="tick";d.style.left=(y[0]/MAX*100)+"%";d.innerHTML="<span>"+y[1]+"</span>";track.appendChild(d)});
+E.forEach(function(e,i){var b=document.createElement("button");b.className="mk";b.innerHTML=ICON(e.i)+'<span class="tip">'+e.d+": "+e.n+"</span>";b.style.left=(e.t/MAX*100)+"%";
+var lane=i%3;b.style.top=(lane===0?66:lane===1?112:154)+"px";b.style.setProperty("--cc","var(--c-"+e.c+")");
+b.setAttribute("aria-label",e.d+": "+e.n);b.setAttribute("aria-pressed","false");b.onclick=function(){sel(i)};track.appendChild(b);btns.push(b)});
+function chip(k,l){var c=document.createElement("button");c.className="chip";c.textContent=l;c.setAttribute("aria-pressed",k===filt);c.onclick=function(){filt=k;[].forEach.call(chips.children,function(x,j){x.setAttribute("aria-pressed",x===c)});dimAll();if(k!=="all"&&E[cur].c!==k){var f=vis()[0];if(f!==undefined)sel(f)}};chips.appendChild(c)}
+chip("all","Все");Object.keys(CATS).forEach(function(k){chip(k,CATS[k][0])});
+function vis(){var r=[];E.forEach(function(e,i){if((filt==="all"||e.c===filt)&&(!qs||mt[i]))r.push(i)});return r}
+function sel(i){cur=i;btns.forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});var e=E[i];
+card.style.setProperty("--cc","var(--c-"+e.c+")");
+card.innerHTML='<p class="meta">'+e.d+' — '+e.p+'</p><h2>'+e.n+'</h2><span class="tech">'+CATS[e.c][0]+': '+e.tech+'</span><p>'+e.x+'</p>';
+var sc=document.getElementById("scroller");sc.scrollTo({left:btns[i].offsetLeft+70-sc.clientWidth/2,behavior:"smooth"})}
+function step(d){var v=vis(),k=v.indexOf(cur);if(k<0)k=0;k=Math.max(0,Math.min(v.length-1,k+d));sel(v[k])}
+document.getElementById("prev").onclick=function(){step(-1)};document.getElementById("next").onclick=function(){step(1)};
+document.addEventListener("keydown",function(ev){if(ev.target.tagName==="INPUT")return;if(ev.key==="ArrowRight")step(1);if(ev.key==="ArrowLeft")step(-1)});
+var qs="",mt=[];var MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+function nz(t){return t.toLowerCase().replace(/ё/g,"е")}
+function dimAll(){btns.forEach(function(b,i){b.classList.toggle("dim",!((filt==="all"||E[i].c===filt)&&(!qs||mt[i])))})}
+function hits(){var h=[];mt.forEach(function(m,i){if(m)h.push(i)});return h}
+function find(v){qs=nz(v).trim().replace(/(\d{1,2})\.(\d{1,2})\.(\d{4})/,function(m,d,mo,y){return (+d)+" "+(MON[mo-1]||"")+" "+y});
+var tk=qs.split(/\s+/).filter(Boolean).map(function(t){return t.length>=5?t.slice(0,-1):t});
+mt=E.map(function(e){var h=nz([e.d,e.p,e.n,e.tech,e.x,CATS[e.c][0]].join(" "));return tk.every(function(t){return h.indexOf(t)>-1})});
+var res=document.getElementById("res");res.innerHTML="";
+if(qs){var h=hits();
+if(!h.length){res.innerHTML='<li class="nores">Ничего не найдено. Попробуйте слово из названия, место, год (1915) или дату (22 апреля 1915). Поиск работает по событиям на ленте.</li>'}
+h.slice(0,6).forEach(function(i){var li=document.createElement("li"),b=document.createElement("button");b.textContent=E[i].d+" — "+E[i].n;b.onclick=function(){sel(i)};li.appendChild(b);res.appendChild(li)});
+if(h.length&&h.indexOf(cur)<0)sel(h[0])}
+dimAll()}
+var qi=document.getElementById("q");qi.addEventListener("input",function(){find(qi.value)});
+qi.addEventListener("keydown",function(ev){if(ev.key==="Enter"){var h=hits();if(h.length)sel(h[0])}});
+sel(E.findIndex(function(e){return e.n==="Первые танки в бою"}));
+</script>
+</body>
+</html>
